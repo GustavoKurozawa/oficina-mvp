@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Helvetica', sans-serif; margin: 40px; color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #ccc; padding-bottom: 20px; margin-bottom: 20px; }
+        .info-section { margin-bottom: 20px; }
+        .title { font-size: 24px; font-weight: bold; color: #1a5276; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .totals { margin-top: 30px; text-align: right; }
+        .total-row { font-size: 18px; font-weight: bold; color: #1a5276; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">Oficina Mecânica Especializada</div>
+        <div><strong>Orçamento #{{ orcamento.id }}</strong></div>
+        <div>Data: {{ data_formatada }}</div>
+    </div>
+    
+    <div class="info-section">
+        <h3>Dados do Cliente</h3>
+        <p><strong>Nome:</strong> {{ cliente.nome }}<br>
+        <strong>Telefone:</strong> {{ cliente.telefone }}<br>
+        <strong>Documento:</strong> {{ cliente.documento }}</p>
+    </div>
+    
+    <div class="info-section">
+        <h3>Dados do Veículo</h3>
+        <p><strong>Veículo:</strong> {{ veiculo.modelo }} ({{ veiculo.ano }})<br>
+        <strong>Placa:</strong> {{ veiculo.placa }}</p>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Código (SKU)</th>
+                <th>Peça / Serviço</th>
+                <th>Qtd.</th>
+                <th>Vlr. Unitário</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itens %}
+            <tr>
+                <td>{{ item.peca.sku }}</td>
+                <td>{{ item.peca.nome }}</td>
+                <td>{{ item.quantidade }}</td>
+                <td>R$ {{ "%.2f"|format(item.valor_unitario) }}</td>
+                <td>R$ {{ "%.2f"|format(item.quantidade * item.valor_unitario) }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+                <td>-</td>
+                <td><strong>Mão de Obra</strong></td>
+                <td>1</td>
+                <td>R$ {{ "%.2f"|format(orcamento.valor_mao_de_obra) }}</td>
+                <td>R$ {{ "%.2f"|format(orcamento.valor_mao_de_obra) }}</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div class="totals">
+        <p class="total-row">Total Geral: R$ {{ "%.2f"|format(orcamento.valor_total) }}</p>
+        <p><strong>Status:</strong> {{ orcamento.status }}</p>
+    </div>
+</body>
+</html>
