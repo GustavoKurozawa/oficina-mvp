@@ -1,10 +1,10 @@
-# 🚗 AutoTech - Oficina Mecânica (MVP)
+# AutoTech - Oficina Mecânica (MVP)
 
 Um sistema completo em padrão SaaS focado no **Gerenciamento de Oficina Mecânica, Controle de Estoque de Peças e Emissão de Orçamentos em PDF**. 
 
 Este projeto foi construído na arquitetura **Clean Architecture** (Arquitetura Limpa), visando a separação total entre as regras de negócio de domínio (Serviços) e a Interface de interação (FastAPI / Frontend / Banco de Dados). Dessa forma, a manutenção e a escalabilidade são garantidas para o futuro.
 
-## 🛠 Stack Tecnológica
+## Stack Tecnológica
 
 * **Linguagem Backend:** Python 3.12+
 * **Framework Web (API & Rotas HTML):** FastAPI + Uvicorn
@@ -14,7 +14,7 @@ Este projeto foi construído na arquitetura **Clean Architecture** (Arquitetura 
 * **Estética Visual Web:** Tema Dark com *Glassmorphism* moderno (cartões translúcidos e efeitios de blur com reatividade nativa e harmonia visual premium).
 * **Geração de PDF:** Motor *xhtml2pdf* puro consumindo templates desenhados baseados em **Jinja2**.
 
-## 🏗 Arquitetura do Projeto
+## Arquitetura do Projeto
 
 O código-fonte foi separado com a seguinte hierarquia de responsabilidades:
 
@@ -38,11 +38,11 @@ oficina_mvp/
         └── pdf_service.py     # Injeção de dados no Motor PDF isolado
 ```
 
-### 🔒 Controle Transacional Seguro (ACID)
+### Controle Transacional Seguro (ACID)
 Na hora do "Point-of-Sale", o sistema engatilha a venda no core transacional do `orcamento_service.py`. 
 Caso o usuário requisite a inserção de uma peça ao orçamento que estoure o limite do banco do **estoque ativo**, a API rejeita dinamicamente, lança uma `Exception` capturada como Erro 400 Web e executa um **Rollback total** no Banco SQlite automágicamente para o status prévio, não consolidando orçamentos quebrados.
 
-## 💻 Instruções Rápidas de Deploy
+## Instruções Rápidas de Deploy
 
 1. Crie seu ambiente de isolamento Python "venv":
 ```bash
